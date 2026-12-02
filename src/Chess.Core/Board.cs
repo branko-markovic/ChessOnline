@@ -52,4 +52,10 @@ public class Board
         result += "  a b c d e f g h";
         return result;
     }
+        public Piece? GetPiece(string square)
+    {
+        int file = square[0] - 'a';
+        int rank = square[1] - '1';
+        return _squares[rank, file];
+    }
 }
