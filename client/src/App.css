@@ -1,14 +1,18 @@
 .square {
   width: 60px;
   height: 60px;
+  font-size: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .dark {
-  background-color: #805757;
+  background-color: rgb(135, 76, 36);
 }
 
 .light {
-  background-color: #f0d9b5;
+  background-color: rgb(233, 194, 164);
 }
 .row {
   display: flex;
