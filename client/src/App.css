@@ -17,3 +17,7 @@
 .row {
   display: flex;
 }
+.file-label {
+  width: 60px;
+  text-align: center;
+}
