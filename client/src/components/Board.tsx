@@ -10,7 +10,7 @@ type BoardProps = {
 
 function Board({ position }: BoardProps) {
   return (
-    <div>
+    <div className="board">
       {ranks.map((rank) => (
         <div className="row" key={rank}>
           {files.map((file) => (
