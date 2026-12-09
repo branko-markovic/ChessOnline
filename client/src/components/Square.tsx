@@ -6,11 +6,12 @@ const pieceSymbols: Record<string, string> = {
 type SquareProps = {
   isDark: boolean;
   piece: string;
+  isSelected: boolean;
 };
 
-function Square({ isDark, piece }: SquareProps) {
+function Square({ isDark, piece, isSelected }: SquareProps) {
   return (
-    <div className={isDark ? "square dark" : "square light"}>
+    <div className={`square ${isDark ? "dark" : "light"} ${isSelected ? "selected" : ""}`}>
       {pieceSymbols[piece]}
     </div>
   );
