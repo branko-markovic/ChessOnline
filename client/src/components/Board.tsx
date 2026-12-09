@@ -14,7 +14,8 @@ function Board({ position }: BoardProps) {
   return (
     <div className="board">
       {ranks.map((rank) => (
-        <div className="row" key={rank}>
+          <div className="row" key={rank}>
+          <div className="number">{rank+1}</div>
           {files.map((file) => {
             const squareName = fileCoordinate[file] + (rank + 1);
             return (
@@ -30,6 +31,7 @@ function Board({ position }: BoardProps) {
       ))}
 
       <div className="row">
+        <div className="number"></div>
         {fileCoordinate.map((letter) => (
           <div key={letter} className="file-label">
             {letter}
