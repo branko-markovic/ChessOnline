@@ -7,11 +7,19 @@ const fileCoordinate = ["a", "b", "c", "d", "e", "f", "g", "h"];
 
 type BoardProps = {
   position: string[];
+  onMove: (from: string, to: string) => void;
 };
 
-function Board({ position }: BoardProps) {
-    const [selected, setSelected] = useState<string | null>(null);
-
+function Board({ position, onMove }: BoardProps) {
+  const [selected, setSelected] = useState<string | null>(null);
+  function handleSquareClick(squareName: string) {
+    if (selected === null) {
+      setSelected(squareName);
+    } else {
+      onMove(selected, squareName);
+      setSelected(null);
+    }
+  }
   return (
     <div className="board">
       {ranks.map((rank) => (
@@ -25,7 +33,7 @@ function Board({ position }: BoardProps) {
                 isDark={(file + rank) % 2 === 0}
                 piece={position[7 - rank][file]}
                 isSelected={selected === squareName}
-                onClick={() => setSelected(squareName)}
+                onClick={() => handleSquareClick(squareName)}
               />
             );
           })}
