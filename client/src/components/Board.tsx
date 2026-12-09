@@ -1,4 +1,5 @@
 import Square from "./Square";
+import { useState } from "react";
 
 const files = [0, 1, 2, 3, 4, 5, 6, 7];
 const ranks = [7, 6, 5, 4, 3, 2, 1, 0];
@@ -9,7 +10,7 @@ type BoardProps = {
 };
 
 function Board({ position }: BoardProps) {
-  const selected = "e2";
+    const [selected, setSelected] = useState<string | null>(null);
 
   return (
     <div className="board">
@@ -24,6 +25,7 @@ function Board({ position }: BoardProps) {
                 isDark={(file + rank) % 2 === 0}
                 piece={position[7 - rank][file]}
                 isSelected={selected === squareName}
+                onClick={() => setSelected(squareName)}
               />
             );
           })}

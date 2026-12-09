@@ -7,11 +7,13 @@ type SquareProps = {
   isDark: boolean;
   piece: string;
   isSelected: boolean;
+  onClick:()=>void;
 };
 
-function Square({ isDark, piece, isSelected }: SquareProps) {
+function Square({ isDark, piece, isSelected,onClick }: SquareProps) {
   return (
-    <div className={`square ${isDark ? "dark" : "light"} ${isSelected ? "selected" : ""}`}>
+    <div className={`square ${isDark ? "dark" : "light"} ${isSelected ? "selected" : ""}`}
+    onClick={onClick}>
       {pieceSymbols[piece]}
     </div>
   );
